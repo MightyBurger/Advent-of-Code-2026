@@ -1,39 +1,17 @@
 #import "Basic";
+#import "File";
 #import "String";
 #import "Hash_Table";
 #import "Sort";
 
-TEST_STRING :: #string DONE
-57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76
-DONE
-
-main :: () {
+core :: (input: string) {
     push_allocator(temp);
+
 
     ids_table : Table(Key_Type = int, Value_Type = int);
 
     // put ids in a hash table
-    lines := split(TEST_STRING, "\n");
+    lines := split(input, "\n");
     for line: lines {
         line_trim := trim(line);
         if line_trim.count == 0 break;
@@ -48,7 +26,7 @@ main :: () {
         table_set(*ids_table, id, count);
     }
 
-    // move to array so it can be sorted
+    // move to array so it can be sorted (aka the braindead method)
     Id_With_Count :: struct {
         id:     int;
         count:  int;
@@ -59,6 +37,7 @@ main :: () {
         array_add(*ids_array, .{id, count});
     }
 
+    // sort array
     compare_ids :: (a: Id_With_Count, b: Id_With_Count) -> int {
         // largest to smallest
         if a.count > b.count return -1;
@@ -67,10 +46,15 @@ main :: () {
     }
     quick_sort(ids_array, compare_ids);
 
-    for id: ids_array {
-        print("id: %\n", id);
+    print("%\n", ids_array[0].id * ids_array[1].id * ids_array[2].id);
+}
+
+main :: () {
+    filename := "input/day01.txt";
+    input, success := read_entire_file(filename);
+    if !success {
+        print("error opening %", filename);
+        exit(1);
     }
-
-    print("\nAnswer: %\n", ids_array[0].id * ids_array[1].id * ids_array[2].id);
-
+    core(input);
 }

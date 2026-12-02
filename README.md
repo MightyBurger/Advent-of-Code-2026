@@ -32,6 +32,9 @@ jai build.jai - run day01 part1
 
 I assume Linux file paths. (I am too lazy to check other OS's.)
 
+The Advent of Code input is under a restricted license and isn't saved to this
+repository. Populate `input` with files named `day01.txt`, etc.
+
 ## License
 
 Licensed under either of
@@ -40,6 +43,3 @@ Licensed under either of
 - [MIT License](LICENSE-MIT)
 
 at your option.
-
-The Advent of Code input is under a restricted license and isn't saved to this
-repository.

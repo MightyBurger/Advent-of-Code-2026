@@ -1,5 +1,5 @@
 .build
 .target/*
 !.target/.placeholder
-day*/input*.txt
-day*/check*.txt
+input/*
+!input/.placeholder
