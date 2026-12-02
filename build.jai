@@ -50,8 +50,27 @@ build :: () {
         set_optimization(*options, .DEBUG);
         set_build_options(options, ws);
 
+        compiler_begin_intercept(ws);
+
         // Add sources; compilation starts immediately
         add_build_file(source_file, ws);
+
+        build_failure := false;
+        while true {
+            message := compiler_wait_for_message();
+            if !message break;
+            if message.kind == .COMPLETE {
+                complete := cast(*Message_Complete) message;
+                if complete.error_code != .NONE build_failure = true;
+                break;
+            }
+        }
+
+        compiler_end_intercept(ws);
+        if build_failure {
+            print("Build failed!\n");
+            exit(1);
+        }
     }
 
     if run {
