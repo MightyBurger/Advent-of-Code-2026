@@ -16,6 +16,22 @@ Jai, get in contact with Jonathan Blow.
 
 I am fairly new to this language. Do not expect excellent code.
 
+## Usage
+
+If you are not familiar, Jai is its own build system language.
+There is no Makefile, Cargo, etc.
+
+This repo has a metaprogram `build.jai` that will `build` or `run` a particular
+day and part.
+
+Example usage:
+
+```
+jai build.jai - run day01 part1
+```
+
+I assume Linux file paths. (I am too lazy to check other OS's.)
+
 ## License
 
 Licensed under either of

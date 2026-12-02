@@ -1,3 +1,5 @@
-/.target
-/day*/input*.txt
-/day*/check*.txt
+.build
+.target/*
+!.target/.placeholder
+day*/input*.txt
+day*/check*.txt
