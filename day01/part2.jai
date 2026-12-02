@@ -39,7 +39,7 @@ core :: (input: string) {
 
     // sort array
     compare_ids :: (a: Id_With_Count, b: Id_With_Count) -> int {
-        // largest to smallest
+        // smallest to largest
         if a.count > b.count return 1;
         if a.count < b.count return -1;
         return 0;
