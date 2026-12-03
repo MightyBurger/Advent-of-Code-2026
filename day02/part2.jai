@@ -23,14 +23,11 @@ distance_to_color :: (distance: int) -> Color {
 
 find_distance :: (from: Color, to: Color) -> int {
     // ugly
-    found, position := array_find(type_info(Color).values, xx from); assert(found);
-    distance := 0;
-    while true {
-        position += 1;
-        distance += 1;
-        if distance_to_color(position) == to break;
-    }
-    return distance;
+    color_info := type_info(Color);
+    found1, from_idx := array_find(color_info.values, xx from); assert(found1);
+    found2, to_idx   := array_find(color_info.values, xx to);   assert(found2);
+    if to_idx == from_idx return color_info.values.count;
+    return (to_idx - from_idx + color_info.values.count) % color_info.values.count;
 }
 
 core :: (input: string) {
