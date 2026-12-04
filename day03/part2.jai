@@ -4,20 +4,6 @@
 
 TREE :: #char "#";
 
-/*
-    distrow = 1
-    distcol = 3
-
-    ...#...
-    ......#
-    .......
-    .#.....
-    ....#..
-
-
-
-*/
-
 main :: () {
     input, success := read_entire_file("input/day03.txt"); assert(success);
     squares := 0;
