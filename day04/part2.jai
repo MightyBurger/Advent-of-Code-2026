@@ -5,18 +5,6 @@
 
 WILDCARD :: #char "?";
 
-instructions_work :: (instructions: string, barcode: string) -> bool {
-    assert(instructions.count > 0);
-    assert(barcode.count > 0);
-    for barcode_char, barcode_idx: barcode {
-        if barcode_char == WILDCARD continue;
-        instr_idx   := barcode_idx % instructions.count;
-        instr_char  := instructions[instr_idx];
-        if instr_char != barcode_char return false;
-    }
-    return true;
-}
-
 try_make_instructions_of_len :: (barcode: string, len: int) -> success: bool, instructions: string = "" {
     if len == 0 return false;
     instructions := copy_string(slice(barcode, 0, len));
